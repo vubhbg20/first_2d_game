@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3 uid="uid://c1usbtm76da88"]
+
+[ext_resource type="Texture2D" uid="uid://6fs1xaktkqwn" path="res://access/art/enemyFlyingAlt_1.png" id="1_rq3rc"]
+[ext_resource type="Texture2D" uid="uid://cx8067u0aaajj" path="res://access/art/enemyFlyingAlt_2.png" id="2_p338d"]
+[ext_resource type="Texture2D" uid="uid://h2q1curug0o" path="res://access/art/enemySwimming_1.png" id="3_oaw6m"]
+[ext_resource type="Texture2D" uid="uid://cg006rx8e8ouj" path="res://access/art/enemySwimming_2.png" id="4_dqnhv"]
+[ext_resource type="Texture2D" uid="uid://knd43eh5iogu" path="res://access/art/enemyWalking_1.png" id="5_gggx0"]
+[ext_resource type="Texture2D" uid="uid://c50t7dk7kno2a" path="res://access/art/enemyWalking_2.png" id="6_2tude"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3chfk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rq3rc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_p338d")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_oaw6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dqnhv")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_gggx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_2tude")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rq3rc"]
+radius = 23.0217
+
+[node name="Mod" type="RigidBody2D"]
+collision_mask = 0
+gravity_scale = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_3chfk")
+animation = &"swim"
+frame = 1
+frame_progress = 0.66477
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(9, 0)
+shape = SubResource("CircleShape2D_rq3rc")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

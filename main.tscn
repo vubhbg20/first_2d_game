@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://dohrpcub5elxc"]
+
+[ext_resource type="Script" uid="uid://d18xtbxi8abx7" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dgecu1kc4d1nv" path="res://player_1.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c1usbtm76da88" path="res://mod.tscn" id="2_h2yge"]
+
+[sub_resource type="Curve2D" id="Curve2D_ig7tw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -3, -1, 0, 0, 0, 0, 480, -1, 0, 0, 0, 0, 480, 648, 0, 0, 0, 0, 2, 646, 0, 0, 0, 0, -3, -1)
+}
+point_count = 5
+
+[node name="Main" type="Node"]
+script = ExtResource("1_0xm2m")
+mob_scene = ExtResource("2_h2yge")
+
+[node name="Player1" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="ModTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(240, 450)
+
+[node name="ModPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_ig7tw")
+
+[node name="ModPathLocation" type="PathFollow2D" parent="ModPath"]
+position = Vector2(-3, -1)
+
+[connection signal="timeout" from="ModTimer" to="." method="_on_mod_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
